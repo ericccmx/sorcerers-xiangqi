@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+game/dist/
+game/.wrangler/
+.wrangler/
+
+# Blender work files and decimation caches (rebuildable with blender/scripts)
+blender/work/
+*.blend1
+
+# local editor / OS / tool settings
+.DS_Store
+.claude/
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+.dev.vars
+
+# Python bytecode
+__pycache__/
+*.pyc
