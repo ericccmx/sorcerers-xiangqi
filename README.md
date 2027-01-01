@@ -1,6 +1,8 @@
 <p align="center"><img src="game/public/icons/icon-512.png" alt="Sorcerer’s Xiangqi icon: the red general shattering his rival" width="200"></p>
 
-<h1 align="center">巫師 · 象棋 · Sorcerer’s Xiangqi</h1>
+<h1 align="center">Sorcerer’s Xiangqi</h1>
+
+<p align="center"><b>English</b> · <a href="README.zh.md">中文</a></p>
 
 Chinese chess (xiangqi) played with towering stone statues on a giant board inside a dark, vaulted gothic hall lit by fire and moonlight. Pieces grind across the flagstones, captured statues shatter, and a checkmate ends with the beaten general exploding while the hall's fires roar. It runs in the browser on desktop, tablet and phone, against the computer, two players on one device, or online in shareable rooms.
 
@@ -20,13 +22,13 @@ npx wrangler dev --port 8787     # rooms server (needs a build in dist/: npx vit
 npm run dev                      # client on http://127.0.0.1:5181, /api proxied to :8787
 ```
 
-Modes (對局 button): vs computer with five levels 入門…大師 and either colour · two players on one device (camera turns to whoever moves) · online rooms: 建立房間 makes a 5‑letter code and a link (`/?room=CODE`); the first two people in a room play, anyone else spectates, rematches swap colours, reloading rejoins.
+Modes (Setup button): vs computer with five levels (Novice … Master) and either colour · two players on one device (camera turns to whoever moves) · online rooms: Create room makes a 5‑letter code and a link (`/?room=CODE`); the first two people in a room play, anyone else spectates, rematches swap colours, reloading rejoins.
 
-English by default; 中文 via the button row, the loading screen or Setup (remembered per device). Brightness and sound are remembered too; `?mute` forces silence.
+English by default; Chinese via the button row, the loading screen or Setup (remembered per device). Brightness and sound are remembered too; `?mute` forces silence.
 
-Controls: click a piece, then a glowing point · the default view shows the whole board — drag to turn and tilt it, scroll / pinch / trackpad‑pinch to zoom, two‑finger sideways swipe or arrow keys to turn · `V` cycles the low cinematic views · `R` returns to the whole board · hover a piece + `F` (or Watch, or long‑press on touch) shows that statue alone on a dark stage with its move rules: drag to turn it (it keeps spinning a little and drifts when idle), scroll/pinch to zoom, arrows work, `Esc` / Back returns.
+Controls: click a piece, then a glowing point · the default view shows the whole board, swaying gently until you move the camera — drag to turn and tilt it, scroll / pinch / trackpad‑pinch to zoom, two‑finger sideways swipe or arrow keys to turn · `V` cycles the low cinematic views · `R` returns to the whole board · Watch, then tap any piece (red or black; or hover a piece + `F`, or long‑press on touch) shows that statue alone on a dark stage with its move rules: drag to turn it (it keeps spinning a little and drifts when idle), scroll/pinch to zoom, arrows work, ‹ › or `[` `]` step to the next kind of piece, `Esc` / Back returns. On desktop the stage loads the full‑detail model.
 
-Statue meshes are simplified to ~20–29k triangles each (originals in `game/assets-src/models/`), and shadow maps are only redrawn when something moves. Phones and tablets load `public/models/m/` (same meshes, textures shrunk to 512–1024 px: ~145 MB of GPU textures instead of ~1.1 GB, which iOS would kill the tab over) and get a raised overview camera in portrait, pinch to zoom and long‑press a piece to spectate. Regenerate after changing any model: `npm run assets:mobile`. Force either mode with `?q=low` / `?q=high`.
+Statue meshes on the board are simplified to ~20–29k triangles each (full‑detail copies in `game/public/models/hi/` for the showcase, originals in `game/assets-src/models/`), and shadow maps are only redrawn when something moves. Phones and tablets load `public/models/m/` (same meshes; colour textures up to 1024 px, detail maps 512 px: ~240 MB of GPU textures instead of ~1.1 GB, which iOS would kill the tab over), render at 1.5–2× and get pinch to zoom and long‑press to watch a piece. Regenerate after changing any model: `npm run assets:mobile`. Force either mode with `?q=low` / `?q=high`.
 
 ## Deploy
 
@@ -55,10 +57,11 @@ The raw high‑poly source models (`assets/source/`, ~670 MB) and the pre‑simp
 assets/source/        original GLBs (untouched)
 blender/scripts/      Blender pipeline (run with: blender -b --python <script> -- <args>)
   process.py          per piece: decimate → surgery → cut old plinth → team colour grade → Draco/WebP GLB
-  surgery.py          piece-specific fixes (黑士 pillar removal, 兵 face-plate + 红缨, 红士 红缨, 黑车 orb/dragon)
+  surgery.py          piece-specific fixes (black advisor: pillar removed; red soldier: face plate + red tassel;
+                      red advisor: red tassel; black chariot: smaller orb, bigger dragon)
   texgrade.py         team colour grading of baked PBR textures (red: blackened steel/crimson/gold; black: obsidian/gunmetal);
-                      `metalize` turns stone pieces (相) into cast iron, `cloth` gives a cape its own material when UVs overlap
-  pedestal.py         shared team pedestals (red from 帅, black from 黑炮)
+                      `metalize` turns stone pieces (the red elephant) into cast iron, `cloth` gives a cape its own material when UVs overlap
+  pedestal.py         shared team pedestals (red from the red general, black from the black cannon)
   castle.py           castle arena scaled to metres, courtyard floor at y=0
   hall.py             procedural gothic hall (piers, rib vault, lancets, rose window, masonry textures,
                       baked AO + baked torch light in vertex colours) → game/public/models/hall.glb
@@ -73,7 +76,7 @@ game/                 Vite + three.js client
   worker/index.js     Cloudflare Worker + Room Durable Object for online matches
 ```
 
-Rebuild one piece: `cd blender/scripts && blender -b --python process.py -- 兵` (delete `blender/work/dec_<id>.blend` to force re-decimation).
+Rebuild one piece by its source file name in `assets/source/`, e.g. the red soldier: `cd blender/scripts && blender -b --python process.py -- 兵` (delete `blender/work/dec_<id>.blend` to force re-decimation).
 
 ## Licence
 
